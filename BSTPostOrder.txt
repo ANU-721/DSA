@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Node {
+ char name[50];
+ struct Node* left;
+ struct Node* right;
+} Node;
+
+Node* createNode(char* name) {
+ Node* newNode = (Node*)malloc(sizeof(Node));
+ strcpy(newNode->name, name);
+ newNode->left = newNode->right = NULL;
+ return newNode;
+}
+
+Node* insert(Node* root, char* name) {
+ if (root == NULL)
+ return createNode(name);
+ if (strcmp(name, root->name) < 0)
+ root->left = insert(root->left, name);
+ else if (strcmp(name, root->name) > 0)
+ root->right = insert(root->right, name);
+ return root;
+}
+
+void postorder(Node* root) {
+ if (root != NULL) {
+ postorder(root->left);
+ postorder(root->right);
+ printf("%s ", root->name);
+ }
+}
+
+
+Node* search(Node* root, char* key) {
+ if (root == NULL || strcmp(root->name, key) == 0)
+ return root;
+ if (strcmp(key, root->name) < 0)
+ return search(root->left, key);
+ else
+ return search(root->right, key);
+}
+
+int main() {
+ Node* root = NULL;
+ char name[50];
+ int choice;
+ printf("\n--- BST With Postorder Traversal ---\n");
+ while (1) {
+ 
+printf("\n1. Insert Name\n2.Postorder Traversal\n3.Exit\n");
+ printf("Enter your choice: ");
+ scanf("%d", &choice);
+ switch (choice) {
+ case 1:
+ printf("Enter name to insert: ");
+ scanf("%s", name);
+ root = insert(root, name);
+ break;
+ case 2:
+ printf("\nPostorder Traversal (Sorted Directory): ");
+ postorder(root);
+ printf("\n");
+ break;
+ case 3:
+ exit(0);
+ default:
+ printf("Invalid choice!\n");
+ }
+ }
+ return 0;
+}

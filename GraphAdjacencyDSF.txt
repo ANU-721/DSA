@@ -1,0 +1,70 @@
+#include <stdio.h>
+#define MAX 50
+
+int graph[MAX][MAX];
+int visited[MAX];
+
+// Add edge between two buildings (undirected)
+void addEdge(int start, int end) {
+    graph[start][end] = 1;
+    graph[end][start] = 1;
+}
+
+// Depth-First Search (recursive)
+void DFS(int vertices, int vertex) {
+    printf("%d ", vertex);
+    visited[vertex] = 1;
+
+    for (int i = 0; i < vertices; i++) {
+        if (graph[vertex][i] == 1 && !visited[i]) {
+            DFS(vertices, i);
+        }
+    }
+}
+
+int main() {
+    int vertices, edges, u, v, start, choice;
+
+    printf("Enter the number of buildings (vertices): ");
+    scanf("%d", &vertices);
+
+    // Initialize adjacency matrix
+    for (int i = 0; i < vertices; i++)
+        for (int j = 0; j < vertices; j++)
+            graph[i][j] = 0;
+
+    printf("Enter the number of connections (edges): ");
+    scanf("%d", &edges);
+
+    printf("Enter the building connections (e.g., 0 1 means building 0 connected to 1):\n");
+    for (int i = 0; i < edges; i++) {
+        scanf("%d %d", &u, &v);
+        addEdge(u, v);
+    }
+
+    do {
+        printf("\n--- Campus Navigation Menu ---\n");
+        printf("1. Display DFS Traversal\n");
+        printf("2. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter starting building: ");
+                scanf("%d", &start);
+                for (int i = 0; i < vertices; i++)
+                    visited[i] = 0;
+                printf("DFS Traversal starting from Building %d: ", start);
+                DFS(vertices, start);
+                printf("\n");
+                break;
+            case 2:
+                return 0;
+            default:
+                printf("Invalid choice!\n");
+        }
+    } while (1);
+
+    return 0;
+}

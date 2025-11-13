@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+struct Node* insert(struct Node* root, int data) {
+    if (root == NULL)
+        return createNode(data);
+    if (data < root->data)
+        root->left = insert(root->left, data);
+    else if (data > root->data)
+        root->right = insert(root->right, data);
+    return root;
+}
+
+int depth(struct Node* root, int key, int level) {
+    if (root == NULL)
+        return -1;
+    if (root->data == key)
+        return level;
+    if (key < root->data)
+        return depth(root->left, key, level + 1);
+    else
+        return depth(root->right, key, level + 1);
+}
+
+void clearInput() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, data, key;
+
+    printf("\n--- Binary Search Tree: Depth ---\n");
+    while (1) {
+        printf("\n1. Insert Node\n2. Compute Depth\n3. Exit\n");
+        printf("Enter your choice: ");
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input! Please enter a number.\n");
+            clearInput();
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                printf("Enter data to insert: ");
+                if (scanf("%d", &data) != 1) {
+                    printf("Invalid input! Please enter a number.\n");
+                    clearInput();
+                    continue;
+                }
+                root = insert(root, data);
+                break;
+
+            case 2:
+                printf("Enter node value to find depth: ");
+                if (scanf("%d", &key) != 1) {
+                    printf("Invalid input! Please enter a number.\n");
+                    clearInput();
+                    continue;
+                }
+                {
+                    int d = depth(root, key, 0);
+                    if (d != -1)
+                        printf("Depth of node %d = %d\n", key, d);
+                    else
+                        printf("Node not found in BST.\n");
+                }
+                break;
+
+            case 3:
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
